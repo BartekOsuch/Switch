@@ -1,0 +1,73 @@
+/* Styl dla całej strony - ciemne tło i idealne środkowanie */
+body {
+    background-color: #1a1a1a; /* Ciemnoszare tło strony */
+    margin: 0;
+    height: 100vh; /* Pełna wysokość ekranu */
+    display: flex;
+    justify-content: center; /* Środkowanie w poziomie */
+    align-items: center;     /* Środkowanie w pionie */
+    font-family: sans-serif;
+    color: white;
+}
+
+/* Nasza ramka (pudełko) na środku ekranu */
+.box {
+    background-color: #2d2d2d; /* Nieco jaśniejsze tło ramki */
+    border: 2px solid #444;    /* Delikatna krawędź ramki */
+    border-radius: 12px;       /* Zaokrąglone rogi */
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5); /* Cień pod ramką */
+    
+    /* Układ elementów wewnątrz ramki (jeden pod drugim) */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; /* Odstępy między tekstem, przyciskiem i żarówką */
+}
+
+/* Rozmiar dla obu żarówek */
+.zarowka {
+    width: 150px;
+    height: auto;
+}
+.zarowka {
+    width: 150px;       /* Stała szerokość dla obu żarówek */
+    height: 150px;      /* Stała wysokość - idealny kwadrat */
+    object-fit: contain; /* Pilnuje, żeby obrazek się nie zniekształcił (nie rozciągnął) */
+}
+
+/* Przycisk */
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    border: none;
+    background-color: #e74c3c; /* Czerwony na start (wyłączone) */
+    color: white;
+    font-weight: bold;
+    transition: background-color 0.2s ease; /* Płynna zmiana koloru */
+}
+
+/* ---------------------------------------------------
+   LOGIKA WIDOCZNOŚCI (Sterowanie przez klasę .active)
+   --------------------------------------------------- */
+
+/* Domyślnie schowaj zapaloną żarówkę */
+.box #zarowka-on {
+    display: none;
+}
+
+/* Kiedy .box dostanie klasę .active (włączone): */
+.box.active #zarowka-off {
+    display: none; /* schowaj zgaszoną */
+}
+.box.active #zarowka-on {
+    display: block; /* pokaż zapaloną */
+}
+
+/* Zmiana koloru przycisku na zielony po włączeniu */
+.box.active button {
+    background-color: #2ecc71;
+}
